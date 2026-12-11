@@ -86,10 +86,12 @@
     display: flex; align-items: center; justify-content: center;
   }
   .medal svg { width: 36px; height: 36px; stroke: #fff; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
-  .texts { flex: 1 1 auto; min-width: 0; padding-right: 40px; }
-  .name { font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: .02em; }
+  .texts { flex: 1 1 auto; min-width: 0; padding-right: 74px; }
+  .name { font-size: 17.5px; white-space: nowrap; font-weight: 800; line-height: 1.4; letter-spacing: .02em; }
+  .name.long { font-size: 14.5px; letter-spacing: 0; }
   .en { font-size: 9.5px; letter-spacing: .3em; font-weight: 600; color: rgba(255,255,255,.78); text-transform: uppercase; margin-top: 3px; }
-  .desc { font-size: 12.5px; color: rgba(255,255,255,.88); margin-top: 6px; line-height: 1.55; }
+  .desc { font-size: 12.5px; white-space: nowrap; color: rgba(255,255,255,.88); margin-top: 6px; line-height: 1.55; }
+  .desc.long { font-size: 9.3px; letter-spacing: -0.04em; }
   .tag {
     position: absolute; top: 13px; right: 14px;
     font-size: 9px; letter-spacing: .18em; font-weight: 700;
@@ -181,7 +183,7 @@
       <div class="texts">
         <div class="name">富士急 待ち時間</div>
         <div class="en">Fuji-Q Wait Times</div>
-        <div class="desc">アトラクションの混雑状況をチェック</div>
+        <div class="desc">混雑状況をチェック</div>
       </div>
       <div class="tag live"><b>●</b> LIVE</div>
       <div class="go">›</div>
@@ -199,9 +201,9 @@
     <a class="card" data-cat="game" href="https://unlock000.github.io/splatoon3-gear-builds/">
       <div class="medal"><svg viewBox="0 0 24 24"><path d="M8 5.5L4 7.5l1.8 3 1.2-.6V19a1.5 1.5 0 001.5 1.5h7A1.5 1.5 0 0017 19v-9.1l1.2.6L20 7.5l-4-2a4.5 4.5 0 01-8 0z"/><path d="M12 10.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1z"/></svg></div>
       <div class="texts">
-        <div class="name">スプラトゥーン ギア構成</div>
+        <div class="name long">スプラトゥーン ギア構成</div>
         <div class="en">Splatoon Gear Builds</div>
-        <div class="desc">おすすめビルド・能力の組み合わせ</div>
+        <div class="desc">おすすめビルド集</div>
       </div>
       <div class="tag">GAME</div>
       <div class="go">›</div>
@@ -209,9 +211,9 @@
     <a class="card" data-cat="game" href="https://grimoire2015.github.io/">
       <div class="medal"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 6.8 4.3 4 4.8v13c2.8-.5 6 .1 8 1.7 2-1.6 5.2-2.2 8-1.7v-13c-2.8-.5-6 .1-8 1.7z"/><path d="M12 6.5v12.7"/></svg></div>
       <div class="texts">
-        <div class="name">グリモワール</div>
+        <div class="name long">グリモア ファンサイト</div>
         <div class="en">Grimoire</div>
-        <div class="desc">記録と魔導書のアーカイブへ</div>
+        <div class="desc long">ヴィジュアル系バンド GRIMOIREのまとめサイト</div>
       </div>
       <div class="tag">ARCHIVE</div>
       <div class="go">›</div>
