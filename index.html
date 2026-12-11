@@ -9,135 +9,142 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
-    background: linear-gradient(180deg, #0b1035 0%, #131a4d 45%, #1b2560 100%);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     color: #fff;
     min-height: 100vh;
-    padding: 28px 16px 40px;
-    position: relative;
-    overflow-x: hidden;
+    background: #2a1e4f url("bg.jpg") center / cover fixed no-repeat;
+    padding: 44px 20px 48px;
   }
-  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .stars i {
-    position: absolute; border-radius: 50%; background: #fff;
-    animation: twinkle 3s ease-in-out infinite;
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { margin-bottom: 30px; }
+  .kicker {
+    font-size: 11px; letter-spacing: .42em; font-weight: 600;
+    color: rgba(255,255,255,.85); text-transform: uppercase;
   }
-  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: .95; } }
-  .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
-  header { text-align: center; margin-bottom: 26px; }
-  .moon { font-size: 40px; line-height: 1; }
-  h1 { font-size: 28px; font-weight: 800; letter-spacing: .06em; margin-top: 8px; }
-  .sub { margin-top: 8px; font-size: 14px; color: #c9d2ff; line-height: 1.7; }
-  .cards { display: flex; flex-direction: column; gap: 14px; }
+  h1 {
+    font-size: 34px; font-weight: 800; letter-spacing: .04em;
+    margin-top: 10px; line-height: 1.3;
+    text-shadow: 0 2px 18px rgba(30,10,60,.35);
+  }
+  .sub {
+    margin-top: 12px; font-size: 13.5px; line-height: 1.8;
+    color: rgba(255,255,255,.88);
+  }
+  .rule {
+    margin-top: 22px; height: 1px;
+    background: linear-gradient(90deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+  }
+  .cards { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
   a.card {
-    display: flex; align-items: center; gap: 14px;
-    background: rgba(255,255,255,.97);
-    border-radius: 18px;
-    padding: 16px 18px;
-    text-decoration: none; color: #141a3d;
-    box-shadow: 0 6px 18px rgba(0,0,0,.35);
-    min-height: 72px;
-    transition: transform .12s ease, box-shadow .12s ease;
+    display: flex; align-items: center; gap: 15px;
+    padding: 17px 18px;
+    border-radius: 20px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.45);
+    box-shadow: 0 10px 28px rgba(35,12,70,.22), inset 0 1px 0 rgba(255,255,255,.35);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    text-decoration: none; color: #fff;
+    min-height: 78px;
+    transition: transform .12s ease, background .12s ease;
   }
-  a.card:active { transform: scale(.98); }
+  a.card:active { transform: scale(.98); background: rgba(255,255,255,.24); }
   .icon {
-    flex: 0 0 auto; width: 52px; height: 52px; border-radius: 14px;
+    flex: 0 0 auto; width: 50px; height: 50px; border-radius: 14px;
+    border: 1.2px solid rgba(255,255,255,.75);
+    background: rgba(255,255,255,.10);
     display: flex; align-items: center; justify-content: center;
-    font-size: 27px;
   }
-  .i-onsen { background: #ffe3ec; } .i-camp { background: #dff5e1; }
-  .i-shisha { background: #e7e0ff; } .i-fuji { background: #ffe9d6; }
-  .i-disney { background: #d9ecff; } .i-spla { background: #fff7ae; }
-  .i-grim { background: #e3e3e3; }
+  .icon svg { width: 27px; height: 27px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .texts { flex: 1 1 auto; min-width: 0; }
-  .name { font-size: 18px; font-weight: 800; line-height: 1.35; }
-  .desc { font-size: 13px; color: #5a6285; margin-top: 3px; line-height: 1.5; }
-  .arrow { flex: 0 0 auto; font-size: 20px; color: #9aa3c7; font-weight: 700; }
-  footer { text-align: center; margin-top: 30px; font-size: 12px; color: #8f9bd0; }
+  .name { font-size: 17.5px; font-weight: 700; line-height: 1.4; letter-spacing: .02em; }
+  .en {
+    font-size: 9.5px; letter-spacing: .3em; font-weight: 600;
+    color: rgba(255,255,255,.75); text-transform: uppercase; margin-top: 2px;
+  }
+  .desc { font-size: 12.5px; color: rgba(255,255,255,.85); margin-top: 5px; line-height: 1.55; }
+  .arrow { flex: 0 0 auto; font-size: 19px; color: rgba(255,255,255,.85); }
+  footer {
+    text-align: center; margin-top: 34px;
+    font-size: 10px; letter-spacing: .34em; color: rgba(255,255,255,.65);
+    text-transform: uppercase;
+  }
 </style>
 </head>
 <body>
-<div class="stars" id="stars"></div>
 <div class="wrap">
   <header>
-    <div class="moon">🌙</div>
+    <div class="kicker">Go Out Links</div>
     <h1>おでかけリンク集</h1>
     <p class="sub">温泉・キャンプ・待ち時間チェックなど、<br>おでかけに使えるページをまとめました</p>
+    <div class="rule"></div>
   </header>
   <main class="cards">
     <a class="card" href="https://unlock000.github.io/kanto-onsen-map/">
-      <div class="icon i-onsen">♨️</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 4c-1 1.6 1 2.4 0 4M12 4c-1 1.6 1 2.4 0 4M17 4c-1 1.6 1 2.4 0 4"/><path d="M3 13h18M4 13c0 4 3.5 7 8 7s8-3 8-7"/></svg></div>
       <div class="texts">
         <div class="name">日本温浴マップ</div>
+        <div class="en">Onsen Map</div>
         <div class="desc">全国の温泉・サウナ施設マップ</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://unlock000.github.io/camp-map/">
-      <div class="icon i-camp">🏕️</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 13l-4 7h8l-4-7z"/></svg></div>
       <div class="texts">
         <div class="name">キャンプ場マップ</div>
+        <div class="en">Camp Map</div>
         <div class="desc">全国のキャンプ場を探せるマップ</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://unlock000.github.io/shisha-map/">
-      <div class="icon i-shisha">💨</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v5"/><path d="M8 8h8l-1.2 4H9.2L8 8z"/><path d="M12 12v3M7 21h10M9.5 21c0-2.4 1-3.4 2.5-6 1.5 2.6 2.5 3.6 2.5 6"/></svg></div>
       <div class="texts">
         <div class="name">東京シーシャマップ</div>
+        <div class="en">Shisha Map</div>
         <div class="desc">東京のシーシャ店マップ</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://unlock000.github.io/fujiq-wait-times/">
-      <div class="icon i-fuji">🎢</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></svg></div>
       <div class="texts">
         <div class="name">富士急 待ち時間表</div>
+        <div class="en">Fuji-Q Wait Times</div>
         <div class="desc">富士急ハイランドの待ち時間の傾向が分かる表</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://unlock000.github.io/disney-wait-times/">
-      <div class="icon i-disney">🏰</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 21v-8l3-2V8h2.5v2L12 8.5 13.5 10V8H16v3l3 2v8"/><path d="M3.5 21h17M10 21v-3.4a2 2 0 014 0V21"/></svg></div>
       <div class="texts">
         <div class="name">ディズニー 待ち時間表</div>
+        <div class="en">Disney Wait Times</div>
         <div class="desc">ディズニーランド／シーの待ち時間の傾向が分かる表</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://unlock000.github.io/splatoon3-gear-builds/">
-      <div class="icon i-spla">🦑</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c2.8 2.8 5.5 5.6 5.5 9.2a5.5 5.5 0 01-11 0C6.5 8.6 9.2 5.8 12 3z"/><circle cx="9.8" cy="12.6" r=".4"/><circle cx="14.2" cy="12.6" r=".4"/></svg></div>
       <div class="texts">
         <div class="name">スプラトゥーン3 ブキ別おすすめギア構成</div>
+        <div class="en">Splatoon 3 Gear Builds</div>
         <div class="desc">ブキごとのおすすめギア構成まとめ</div>
       </div>
       <div class="arrow">›</div>
     </a>
     <a class="card" href="https://grimoire2015.github.io/">
-      <div class="icon i-grim">🎸</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M9.5 18.5V6l10-2v11.5"/><circle cx="6.8" cy="18.5" r="2.7"/><circle cx="16.8" cy="15.5" r="2.7"/></svg></div>
       <div class="texts">
         <div class="name">GRIMOIRE</div>
+        <div class="en">Fan Site</div>
         <div class="desc">ヴィジュアル系バンド GRIMOIRE のファンサイト</div>
       </div>
       <div class="arrow">›</div>
     </a>
   </main>
-  <footer>リンク集</footer>
+  <footer>Go Out Links</footer>
 </div>
-<script>
-  (function () {
-    var box = document.getElementById('stars');
-    for (var i = 0; i < 70; i++) {
-      var s = document.createElement('i');
-      var size = (Math.random() * 2 + 1).toFixed(1);
-      s.style.width = size + 'px';
-      s.style.height = size + 'px';
-      s.style.left = (Math.random() * 100) + '%';
-      s.style.top = (Math.random() * 100) + '%';
-      s.style.animationDelay = (Math.random() * 3) + 's';
-      box.appendChild(s);
-    }
-  })();
-</script>
 </body>
 </html>
