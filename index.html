@@ -12,139 +12,239 @@
     font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
     color: #fff;
     min-height: 100vh;
-    background: #2a1e4f url("bg.jpg") center / cover fixed no-repeat;
-    padding: 44px 20px 48px;
+    background: #241a4a url("bg.jpg") center top / cover fixed no-repeat;
+    padding: 30px 18px 40px;
   }
   .wrap { max-width: 560px; margin: 0 auto; }
-  header { margin-bottom: 30px; }
-  .kicker {
-    font-size: 11px; letter-spacing: .42em; font-weight: 600;
-    color: rgba(255,255,255,.85); text-transform: uppercase;
+  .topbar { display: flex; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 9px; }
+  .brand .mark {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.2px solid rgba(255,255,255,.85);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .brand .bt { font-size: 9px; letter-spacing: .3em; line-height: 1.7; font-weight: 600; }
+  .topbtns { display: flex; gap: 9px; }
+  .topbtns span {
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.5);
+    background: rgba(255,255,255,.12);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; color: rgba(255,255,255,.9);
   }
   h1 {
-    font-size: 34px; font-weight: 800; letter-spacing: .04em;
-    margin-top: 10px; line-height: 1.3;
-    text-shadow: 0 2px 18px rgba(30,10,60,.35);
+    font-size: 35px; font-weight: 800; letter-spacing: .03em;
+    margin-top: 30px; line-height: 1.3;
+    text-shadow: 0 2px 20px rgba(25,8,60,.4);
   }
-  .sub {
-    margin-top: 12px; font-size: 13.5px; line-height: 1.8;
-    color: rgba(255,255,255,.88);
+  .headrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-top: 12px; }
+  .kicker { font-size: 11.5px; letter-spacing: .42em; font-weight: 600; color: rgba(255,255,255,.92); }
+  .tagline {
+    margin-top: 13px; font-size: 13.5px; letter-spacing: .08em;
+    padding-bottom: 7px; border-bottom: 1px solid rgba(255,255,255,.65);
+    display: inline-block;
   }
-  .rule {
-    margin-top: 22px; height: 1px;
-    background: linear-gradient(90deg, rgba(255,255,255,.75), rgba(255,255,255,0));
+  .meta { text-align: right; flex: 0 0 auto; }
+  .meta .dow { font-size: 10px; letter-spacing: .3em; color: rgba(255,255,255,.85); }
+  .meta .date { font-size: 21px; font-weight: 700; letter-spacing: .06em; margin-top: 3px; }
+  .meta .count {
+    margin-top: 7px; padding-top: 7px; border-top: 1px solid rgba(255,255,255,.45);
+    font-size: 10px; letter-spacing: .26em; color: rgba(255,255,255,.9);
   }
-  .cards { display: flex; flex-direction: column; gap: 14px; margin-top: 26px; }
+  .chips { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+  .chip {
+    appearance: none; border: 1px solid rgba(255,255,255,.55);
+    background: rgba(255,255,255,.13); color: #fff;
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .06em;
+    padding: 9px 17px; border-radius: 999px; cursor: pointer; min-height: 40px;
+  }
+  .chip.on { background: rgba(255,255,255,.94); color: #2c2350; border-color: transparent; }
+  .cards { display: flex; flex-direction: column; gap: 13px; margin-top: 20px; }
   a.card {
-    display: flex; align-items: center; gap: 15px;
-    padding: 17px 18px;
-    border-radius: 20px;
-    background: rgba(255,255,255,.16);
-    border: 1px solid rgba(255,255,255,.45);
-    box-shadow: 0 10px 28px rgba(35,12,70,.22), inset 0 1px 0 rgba(255,255,255,.35);
-    -webkit-backdrop-filter: blur(14px) saturate(1.3);
-    backdrop-filter: blur(14px) saturate(1.3);
+    position: relative;
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 18px 17px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.10));
+    border: 1px solid rgba(255,255,255,.5);
+    box-shadow: 0 12px 30px rgba(30,10,65,.20), inset 0 1px 0 rgba(255,255,255,.35);
+    -webkit-backdrop-filter: blur(13px) saturate(1.25);
+    backdrop-filter: blur(13px) saturate(1.25);
     text-decoration: none; color: #fff;
-    min-height: 78px;
+    min-height: 96px;
     transition: transform .12s ease, background .12s ease;
   }
-  a.card:active { transform: scale(.98); background: rgba(255,255,255,.24); }
-  .icon {
-    flex: 0 0 auto; width: 50px; height: 50px; border-radius: 14px;
-    border: 1.2px solid rgba(255,255,255,.75);
-    background: rgba(255,255,255,.10);
+  a.card:active { transform: scale(.985); }
+  a.card.hide { display: none; }
+  .medal {
+    flex: 0 0 auto; width: 66px; height: 66px; border-radius: 50%;
+    border: 1.3px solid rgba(255,255,255,.8);
+    background: rgba(255,255,255,.08);
     display: flex; align-items: center; justify-content: center;
   }
-  .icon svg { width: 27px; height: 27px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .texts { flex: 1 1 auto; min-width: 0; }
-  .name { font-size: 17.5px; font-weight: 700; line-height: 1.4; letter-spacing: .02em; }
-  .en {
-    font-size: 9.5px; letter-spacing: .3em; font-weight: 600;
-    color: rgba(255,255,255,.75); text-transform: uppercase; margin-top: 2px;
+  .medal svg { width: 36px; height: 36px; stroke: #fff; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+  .texts { flex: 1 1 auto; min-width: 0; padding-right: 40px; }
+  .name { font-size: 19px; font-weight: 800; line-height: 1.4; letter-spacing: .02em; }
+  .en { font-size: 9.5px; letter-spacing: .3em; font-weight: 600; color: rgba(255,255,255,.78); text-transform: uppercase; margin-top: 3px; }
+  .desc { font-size: 12.5px; color: rgba(255,255,255,.88); margin-top: 6px; line-height: 1.55; }
+  .tag {
+    position: absolute; top: 13px; right: 14px;
+    font-size: 9px; letter-spacing: .18em; font-weight: 700;
+    padding: 4.5px 9px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.55); color: rgba(255,255,255,.92);
+    background: rgba(255,255,255,.10);
   }
-  .desc { font-size: 12.5px; color: rgba(255,255,255,.85); margin-top: 5px; line-height: 1.55; }
-  .arrow { flex: 0 0 auto; font-size: 19px; color: rgba(255,255,255,.85); }
+  .tag.live { border-color: rgba(255,170,120,.8); }
+  .tag.live b { color: #ffb37e; font-weight: 700; }
+  .go {
+    position: absolute; right: 14px; bottom: 15px;
+    width: 37px; height: 37px; border-radius: 50%;
+    border: 1.2px solid rgba(255,255,255,.75);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; color: #fff;
+  }
   footer {
-    text-align: center; margin-top: 34px;
-    font-size: 10px; letter-spacing: .34em; color: rgba(255,255,255,.65);
-    text-transform: uppercase;
+    margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end;
+    font-size: 9.5px; letter-spacing: .26em; color: rgba(255,255,255,.75);
+    text-transform: uppercase; line-height: 2;
   }
+  footer .r { text-align: right; letter-spacing: .14em; }
+  footer .r .jp { font-size: 11.5px; letter-spacing: .2em; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="kicker">Go Out Links</div>
-    <h1>おでかけリンク集</h1>
-    <p class="sub">温泉・キャンプ・待ち時間チェックなど、<br>おでかけに使えるページをまとめました</p>
-    <div class="rule"></div>
-  </header>
-  <main class="cards">
-    <a class="card" href="https://unlock000.github.io/kanto-onsen-map/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M7 4c-1 1.6 1 2.4 0 4M12 4c-1 1.6 1 2.4 0 4M17 4c-1 1.6 1 2.4 0 4"/><path d="M3 13h18M4 13c0 4 3.5 7 8 7s8-3 8-7"/></svg></div>
+  <div class="topbar">
+    <div class="brand">
+      <div class="mark">◎</div>
+      <div class="bt">GO OUT<br>LINKS</div>
+    </div>
+    <div class="topbtns"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"><path d="M7 4h10v16l-5-3.6L7 20z"/></svg></span><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M4 8h16M4 12h16M4 16h16"/></svg></span></div>
+  </div>
+
+  <h1>おでかけリンク集</h1>
+  <div class="headrow">
+    <div>
+      <div class="kicker">GO OUT LINKS</div>
+      <div class="tagline">行きたい場所へ、もう少し近くに。</div>
+    </div>
+    <div class="meta">
+      <div class="dow" id="dow">—</div>
+      <div class="date" id="date">--.--</div>
+      <div class="count">7 LINKS</div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-f="all">すべて</button>
+    <button class="chip" data-f="map">マップ</button>
+    <button class="chip" data-f="wait">待ち時間</button>
+    <button class="chip" data-f="game">ゲーム</button>
+  </div>
+
+  <main class="cards" id="cards">
+    <a class="card" data-cat="map" href="https://unlock000.github.io/kanto-onsen-map/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M8.2 4.2c-1.1 1.7 1.1 2.5 0 4.2M12.6 4.2c-1.1 1.7 1.1 2.5 0 4.2M17 4.2c-1.1 1.7 1.1 2.5 0 4.2"/><path d="M3.5 13.5h17M4.8 13.5c.6 3.8 3.4 6.3 7.2 6.3s6.6-2.5 7.2-6.3"/></svg></div>
       <div class="texts">
         <div class="name">日本温浴マップ</div>
         <div class="en">Onsen Map</div>
-        <div class="desc">全国の温泉・サウナ施設マップ</div>
+        <div class="desc">全国の温泉・日帰り入浴施設</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag">MAP</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://unlock000.github.io/camp-map/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 4L2.5 20h19L12 4z"/><path d="M12 13l-4 7h8l-4-7z"/></svg></div>
+    <a class="card" data-cat="map" href="https://unlock000.github.io/camp-map/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M12 4.5L3.5 19.5h17L12 4.5z"/><path d="M12 12.5l-3.4 7h6.8l-3.4-7z"/><path d="M5.8 9.8l-1.6-3M18.2 9.8l1.6-3"/></svg></div>
       <div class="texts">
         <div class="name">キャンプ場マップ</div>
         <div class="en">Camp Map</div>
-        <div class="desc">全国のキャンプ場を探せるマップ</div>
+        <div class="desc">全国のキャンプ場・設備と予約情報</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag">MAP</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://unlock000.github.io/shisha-map/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 3h6M12 3v5"/><path d="M8 8h8l-1.2 4H9.2L8 8z"/><path d="M12 12v3M7 21h10M9.5 21c0-2.4 1-3.4 2.5-6 1.5 2.6 2.5 3.6 2.5 6"/></svg></div>
+    <a class="card" data-cat="map" href="https://unlock000.github.io/shisha-map/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M9.5 3h5M12 3v4"/><path d="M8.2 7h7.6l-1.1 3.8H9.3L8.2 7z"/><path d="M12 10.8v2.7c0 2.8-2.6 3.2-2.6 5.7V20h5.2v-.8c0-2.5-2.6-2.9-2.6-5.7"/><path d="M15.4 8.5c1.9.3 3 1.6 3 3.4"/></svg></div>
       <div class="texts">
         <div class="name">東京シーシャマップ</div>
         <div class="en">Shisha Map</div>
-        <div class="desc">東京のシーシャ店マップ</div>
+        <div class="desc">近くのおすすめシーシャバー</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag">MAP</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://unlock000.github.io/fujiq-wait-times/">
-      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6l12 12M18 6L6 18"/></svg></div>
+    <a class="card" data-cat="wait" href="https://unlock000.github.io/fujiq-wait-times/">
+      <div class="medal"><svg viewBox="0 0 24 24"><circle cx="12" cy="10.5" r="6.8"/><path d="M12 3.7v13.6M5.2 10.5h13.6M7.2 5.7l9.6 9.6M16.8 5.7l-9.6 9.6"/><path d="M12 17.3L8.8 21h6.4L12 17.3z"/></svg></div>
       <div class="texts">
-        <div class="name">富士急 待ち時間表</div>
+        <div class="name">富士急 待ち時間</div>
         <div class="en">Fuji-Q Wait Times</div>
-        <div class="desc">富士急ハイランドの待ち時間の傾向が分かる表</div>
+        <div class="desc">アトラクションの混雑状況をチェック</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag live"><b>●</b> LIVE</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://unlock000.github.io/disney-wait-times/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 21v-8l3-2V8h2.5v2L12 8.5 13.5 10V8H16v3l3 2v8"/><path d="M3.5 21h17M10 21v-3.4a2 2 0 014 0V21"/></svg></div>
+    <a class="card" data-cat="wait" href="https://unlock000.github.io/disney-wait-times/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M5.5 20v-7l2.8-1.8V8h2.3v1.9L12 8.4l1.4 1.5V8h2.3v3.2L18.5 13v7"/><path d="M3.8 20h16.4M10 20v-3a2 2 0 014 0v3"/></svg></div>
       <div class="texts">
-        <div class="name">ディズニー 待ち時間表</div>
+        <div class="name">ディズニー 待ち時間</div>
         <div class="en">Disney Wait Times</div>
-        <div class="desc">ディズニーランド／シーの待ち時間の傾向が分かる表</div>
+        <div class="desc">パークのアトラクション待ち時間</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag live"><b>●</b> LIVE</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://unlock000.github.io/splatoon3-gear-builds/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3c2.8 2.8 5.5 5.6 5.5 9.2a5.5 5.5 0 01-11 0C6.5 8.6 9.2 5.8 12 3z"/><circle cx="9.8" cy="12.6" r=".4"/><circle cx="14.2" cy="12.6" r=".4"/></svg></div>
+    <a class="card" data-cat="game" href="https://unlock000.github.io/splatoon3-gear-builds/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M8 5.5L4 7.5l1.8 3 1.2-.6V19a1.5 1.5 0 001.5 1.5h7A1.5 1.5 0 0017 19v-9.1l1.2.6L20 7.5l-4-2a4.5 4.5 0 01-8 0z"/><path d="M12 10.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1z"/></svg></div>
       <div class="texts">
-        <div class="name">スプラトゥーン3 ブキ別おすすめギア構成</div>
-        <div class="en">Splatoon 3 Gear Builds</div>
-        <div class="desc">ブキごとのおすすめギア構成まとめ</div>
+        <div class="name">スプラトゥーン ギア構成</div>
+        <div class="en">Splatoon Gear Builds</div>
+        <div class="desc">おすすめビルド・能力の組み合わせ</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag">GAME</div>
+      <div class="go">›</div>
     </a>
-    <a class="card" href="https://grimoire2015.github.io/">
-      <div class="icon"><svg viewBox="0 0 24 24"><path d="M9.5 18.5V6l10-2v11.5"/><circle cx="6.8" cy="18.5" r="2.7"/><circle cx="16.8" cy="15.5" r="2.7"/></svg></div>
+    <a class="card" data-cat="game" href="https://grimoire2015.github.io/">
+      <div class="medal"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 6.8 4.3 4 4.8v13c2.8-.5 6 .1 8 1.7 2-1.6 5.2-2.2 8-1.7v-13c-2.8-.5-6 .1-8 1.7z"/><path d="M12 6.5v12.7"/></svg></div>
       <div class="texts">
-        <div class="name">GRIMOIRE</div>
-        <div class="en">Fan Site</div>
-        <div class="desc">ヴィジュアル系バンド GRIMOIRE のファンサイト</div>
+        <div class="name">グリモワール</div>
+        <div class="en">Grimoire</div>
+        <div class="desc">記録と魔導書のアーカイブへ</div>
       </div>
-      <div class="arrow">›</div>
+      <div class="tag">ARCHIVE</div>
+      <div class="go">›</div>
     </a>
   </main>
-  <footer>Go Out Links</footer>
+
+  <footer>
+    <div>Favorite Links<br>— 7 Bookmarks</div>
+    <div class="r"><span class="jp">どこへ、行こう。</span><br>Go out, somewhere.</div>
+  </footer>
 </div>
+<script>
+  (function () {
+    var now = new Date();
+    var dow = ['SUN','MON','TUE','WED','THU','FRI','SAT'][now.getDay()];
+    var mm = ('0' + (now.getMonth() + 1)).slice(-2);
+    var dd = ('0' + now.getDate()).slice(-2);
+    document.getElementById('dow').textContent = dow;
+    document.getElementById('date').textContent = mm + '.' + dd;
+
+    var chips = document.getElementById('chips');
+    var cards = document.querySelectorAll('#cards .card');
+    chips.addEventListener('click', function (e) {
+      var btn = e.target.closest('.chip');
+      if (!btn) return;
+      chips.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('on'); });
+      btn.classList.add('on');
+      var f = btn.getAttribute('data-f');
+      cards.forEach(function (card) {
+        card.classList.toggle('hide', f !== 'all' && card.getAttribute('data-cat') !== f);
+      });
+    });
+  })();
+</script>
 </body>
 </html>
