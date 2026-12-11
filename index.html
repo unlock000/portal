@@ -65,7 +65,7 @@
   .cards { display: flex; flex-direction: column; gap: 13px; margin-top: 20px; }
   a.card {
     position: relative;
-    display: flex; align-items: center; gap: 16px;
+    display: flex; align-items: center; gap: 14px;
     padding: 18px 18px 17px;
     border-radius: 22px;
     background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.10));
@@ -80,18 +80,19 @@
   a.card:active { transform: scale(.985); }
   a.card.hide { display: none; }
   .medal {
-    flex: 0 0 auto; width: 66px; height: 66px; border-radius: 50%;
+    flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%;
     border: 1.3px solid rgba(255,255,255,.8);
     background: rgba(255,255,255,.08);
     display: flex; align-items: center; justify-content: center;
   }
-  .medal svg { width: 36px; height: 36px; stroke: #fff; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
-  .texts { flex: 1 1 auto; min-width: 0; margin-right: 54px; }
+  .medal svg { width: 33px; height: 33px; stroke: #fff; fill: none; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+  .texts { flex: 1 1 auto; min-width: 0; margin-right: 62px; }
   .name { font-size: 17.5px; white-space: nowrap; font-weight: 800; line-height: 1.4; letter-spacing: .02em; }
   .name.long { font-size: 14.5px; letter-spacing: 0; }
-  .en { white-space: nowrap; font-size: 9.5px; letter-spacing: .3em; font-weight: 600; color: rgba(255,255,255,.78); text-transform: uppercase; margin-top: 3px; }
-  .desc { font-size: 12.5px; white-space: nowrap; color: rgba(255,255,255,.88); margin-top: 6px; line-height: 1.55; }
-  .desc.long { font-size: 9.3px; letter-spacing: -0.04em; }
+  .en { white-space: nowrap; font-size: 9.5px; letter-spacing: .22em; }
+  .en.long { font-size: 8.6px; letter-spacing: .1em; font-weight: 600; color: rgba(255,255,255,.78); text-transform: uppercase; margin-top: 3px; }
+  .desc { font-size: 11.8px; white-space: nowrap; color: rgba(255,255,255,.88); margin-top: 6px; line-height: 1.55; }
+  .desc.long { font-size: 8.8px; letter-spacing: -0.06em; }
   .tag {
     position: absolute; top: 13px; right: 14px;
     font-size: 9px; letter-spacing: .18em; font-weight: 700;
@@ -163,7 +164,7 @@
       <div class="texts">
         <div class="name">キャンプ場マップ</div>
         <div class="en">Camp Map</div>
-        <div class="desc">全国のキャンプ場・設備と予約情報</div>
+        <div class="desc">全国のキャンプ場と予約情報</div>
       </div>
       <div class="tag">MAP</div>
       <div class="go">›</div>
@@ -202,7 +203,7 @@
       <div class="medal"><svg viewBox="0 0 24 24"><path d="M8 5.5L4 7.5l1.8 3 1.2-.6V19a1.5 1.5 0 001.5 1.5h7A1.5 1.5 0 0017 19v-9.1l1.2.6L20 7.5l-4-2a4.5 4.5 0 01-8 0z"/><path d="M12 10.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1z"/></svg></div>
       <div class="texts">
         <div class="name long">スプラトゥーン ギア構成</div>
-        <div class="en">Splatoon Gear Builds</div>
+        <div class="en long">Splatoon Gear Builds</div>
         <div class="desc">おすすめビルド集</div>
       </div>
       <div class="tag">GAME</div>
